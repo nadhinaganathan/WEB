@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 18 - Table Search</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+            background: #f4f4f4;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        input {
+            padding: 10px;
+            width: 300px;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        table {
+            width: 90%;
+            margin: auto;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+        }
+
+        th {
+            background: #007BFF;
+            color: white;
+            cursor: pointer;
+        }
+
+        tr.highlight {
+            background-color: yellow;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Task 18 - Table Search</h2>
+
+    <input type="text" id="searchInput" placeholder="Search by name or email..." onkeyup="searchTable()">
+
+    <table id="myTable">
+        <thead>
+            <tr>
+                <th onclick="sortTable(0)">ID</th>
+                <th onclick="sortTable(1)">Name</th>
+                <th onclick="sortTable(2)">Email</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody">
+        </tbody>
+    </table>
+
+    <script>
+        let firstNames = [
+            "John","David","Michael","Daniel","James","Chris","Robert","Joseph",
+            "Anthony","Kevin","Brian","George","Ryan","Adam","Alex","Nathan",
+            "Ahamed","Rizwan","Junaish","Fathima","Sara","Nimal","Kamal","Ishara"
+        ];
+
+        let lastNames = [
+            "Smith","Brown","Johnson","Lee","Wilson","Taylor","Clark","Walker",
+            "Hall","Allen","Young","King","Scott","Green","Perera","Silva",
+            "Fernando","Hassan","Rahman","Latheef"
+        ];
+
+        let domains = [
+            "gmail.com","yahoo.com","outlook.com","mail.com"
+        ];
+
+        function randomItem(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        let tableBody = document.getElementById("tableBody");
+
+        for (let i = 1; i <= 300; i++) {
+            let first = randomItem(firstNames);
+            let last = randomItem(lastNames);
+            let name = first + " " + last;
+            let email = first.toLowerCase() + "." + last.toLowerCase() + i + "@" + randomItem(domains);
+
+            let row = document.createElement("tr");
+            row.innerHTML = `
+                <td>${i}</td>
+                <td>${name}</td>
+                <td>${email}</td>
+            `;
+            tableBody.appendChild(row);
+        }
+
+        function searchTable() {
+            let input = document.getElementById("searchInput").value.toLowerCase();
+            let table = document.getElementById("myTable");
+            let rows = table.getElementsByTagName("tr");
+
+            for (let i = 1; i < rows.length; i++) {
+                let cells = rows[i].getElementsByTagName("td");
+
+                if (cells.length > 0) {
+                    let name = cells[1].innerText.toLowerCase();
+                    let email = cells[2].innerText.toLowerCase();
+
+                    if (name.includes(input) || email.includes(input)) {
+                        rows[i].style.display = "";
+                        rows[i].classList.add("highlight");
+                    } else {
+                        rows[i].style.display = "none";
+                        rows[i].classList.remove("highlight");
+                    }
+                }
+            }
+
+            if (input === "") {
+                for (let i = 1; i < rows.length; i++) {
+                    rows[i].style.display = "";
+                    rows[i].classList.remove("highlight");
+                }
+            }
+        }
+
+        function sortTable(columnIndex) {
+            let table = document.getElementById("myTable");
+            let tbody = table.getElementsByTagName("tbody")[0];
+            let rows = Array.from(tbody.getElementsByTagName("tr"));
+
+            rows.sort(function(a, b) {
+                let aText = a.getElementsByTagName("td")[columnIndex].innerText.toLowerCase();
+                let bText = b.getElementsByTagName("td")[columnIndex].innerText.toLowerCase();
+
+                if (!isNaN(aText) && !isNaN(bText)) {
+                    return aText - bText;
+                } else {
+                    return aText.localeCompare(bText);
+                }
+            });
+
+            rows.forEach(function(row) {
+                tbody.appendChild(row);
+            });
+        }
+    </script>
+
+</body>
+</html>

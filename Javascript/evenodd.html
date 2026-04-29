@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <h2>
+            Even Odd Number
+        </h2>
+        <input type="number" id="number" placeholder="enter number">
+
+        <button onclick="checknumber()">check</button>
+        <p id="answer"></p>
+        <script>
+            function checknumber(){
+                let num = document.getElementById("number").value;
+                if(num % 2 == 0){
+                    document.getElementById("answer").innerHTML = "even number";
+                }else{
+                    document.getElementById("answer").innerHTML = "odd number";
+                }
+                }
+        </script>
+    </body>
+</html>

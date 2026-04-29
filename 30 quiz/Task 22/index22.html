@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sri Lanka Weather App</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+        }
+
+        .box {
+            background: white;
+            width: 350px;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        #result {
+            margin-top: 20px;
+            text-align: left;
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .weather-icon {
+            font-size: 40px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h2>Sri Lanka Weather App</h2>
+
+        <select id="citySelect">
+            <option value="">Select a City</option>
+            <option value="Colombo">Colombo</option>
+            <option value="Kandy">Kandy</option>
+            <option value="Galle">Galle</option>
+            <option value="Jaffna">Jaffna</option>
+            <option value="Negombo">Negombo</option>
+            <option value="Trincomalee">Trincomalee</option>
+            <option value="Batticaloa">Batticaloa</option>
+            <option value="Anuradhapura">Anuradhapura</option>
+            <option value="Matara">Matara</option>
+            <option value="Kurunegala">Kurunegala</option>
+        </select>
+
+        <button onclick="showWeather()">Show Weather</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        let weatherData = {
+            Colombo: {
+                temp: "31°C",
+                weather: "Cloudy",
+                humidity: "78%",
+                wind: "12 km/h",
+                icon: "☁️"
+            },
+            Kandy: {
+                temp: "27°C",
+                weather: "Rainy",
+                humidity: "85%",
+                wind: "10 km/h",
+                icon: "🌧️"
+            },
+            Galle: {
+                temp: "30°C",
+                weather: "Sunny",
+                humidity: "75%",
+                wind: "14 km/h",
+                icon: "☀️"
+            },
+            Jaffna: {
+                temp: "33°C",
+                weather: "Hot",
+                humidity: "68%",
+                wind: "16 km/h",
+                icon: "🌤️"
+            },
+            Negombo: {
+                temp: "30°C",
+                weather: "Partly Cloudy",
+                humidity: "77%",
+                wind: "11 km/h",
+                icon: "⛅"
+            },
+            Trincomalee: {
+                temp: "32°C",
+                weather: "Sunny",
+                humidity: "70%",
+                wind: "15 km/h",
+                icon: "☀️"
+            },
+            Batticaloa: {
+                temp: "31°C",
+                weather: "Windy",
+                humidity: "74%",
+                wind: "18 km/h",
+                icon: "🌬️"
+            },
+            Anuradhapura: {
+                temp: "34°C",
+                weather: "Hot and Dry",
+                humidity: "60%",
+                wind: "13 km/h",
+                icon: "🔥"
+            },
+            Matara: {
+                temp: "29°C",
+                weather: "Rainy",
+                humidity: "82%",
+                wind: "9 km/h",
+                icon: "🌦️"
+            },
+            Kurunegala: {
+                temp: "32°C",
+                weather: "Partly Sunny",
+                humidity: "72%",
+                wind: "10 km/h",
+                icon: "🌤️"
+            }
+        };
+
+        function showWeather() {
+            let city = document.getElementById("citySelect").value;
+            let result = document.getElementById("result");
+
+            if (city === "") {
+                result.innerHTML = "<p>Please select a city.</p>";
+                return;
+            }
+
+            let data = weatherData[city];
+
+            result.innerHTML = `
+                <div class="weather-icon">${data.icon}</div>
+                <p><strong>City:</strong> ${city}</p>
+                <p><strong>Temperature:</strong> ${data.temp}</p>
+                <p><strong>Weather:</strong> ${data.weather}</p>
+                <p><strong>Humidity:</strong> ${data.humidity}</p>
+                <p><strong>Wind Speed:</strong> ${data.wind}</p>
+            `;
+        }
+    </script>
+
+</body>
+</html>

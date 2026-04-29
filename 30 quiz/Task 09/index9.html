@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JS Image Example</title>
+
+    <style>
+        body {
+            text-align: center;
+            margin-top: 80px;
+            font-family: Arial;
+        }
+
+        img {
+            width: 300px;
+            height: 200px;
+            border-radius: 10px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Image Change using JavaScript</h2>
+
+    <img id="img" src="New folder/img1.jpg">
+
+    <br>
+    <button onclick="nextImage()">Next Image</button>
+
+    <script>
+       
+        let images = [
+            "New folder/img 1.webp",
+            "New folder/img 2.jpg",
+            "New folder/img 3.jpg"
+        ];
+
+        let i = 0;
+
+        function nextImage() {
+            i++;
+
+            if (i >= images.length) {
+                i = 0;
+            }
+
+            document.getElementById("img").src = images[i];
+        }
+    </script>
+
+</body>
+</html>

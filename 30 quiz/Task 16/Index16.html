@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Slider</title>
+
+<style>
+    body{
+        font-family: Arial;
+        text-align:center;
+        background:#f4f4f4;
+        padding-top:60px;
+    }
+
+    .slider{
+        width:500px;
+        max-width:90%;
+        margin:auto;
+        background:white;
+        border-radius:10px;
+        box-shadow:0 0 10px rgba(0,0,0,0.2);
+        overflow:hidden;
+    }
+
+    .slider img{
+        width:100%;
+        height:300px;
+        object-fit:cover;
+    }
+
+    button{
+        padding:10px 15px;
+        margin:10px;
+        border:none;
+        background:#007BFF;
+        color:white;
+        border-radius:5px;
+        cursor:pointer;
+    }
+
+    button:hover{
+        background:#0056b3;
+    }
+</style>
+</head>
+
+<body>
+
+<h2>Image Slider</h2>
+
+<div class="slider">
+    <img id="sliderImage" src="New folder/image 3.jpg">
+</div>
+
+<button onclick="prevSlide()">Prev</button>
+<button onclick="nextSlide()">Next</button>
+
+<script>
+
+let images = [
+    "New folder/images 1.jpg",
+    "New folder/images 2.jpg",
+    "New folder/images.jpg"
+];
+
+let index = 0;
+
+function showImage(){
+    document.getElementById("sliderImage").src = images[index];
+}
+
+function nextSlide(){
+    index++;
+    if(index >= images.length){
+        index = 0;
+    }
+    showImage();
+}
+
+function prevSlide(){
+    index--;
+    if(index < 0){
+        index = images.length - 1;
+    }
+    showImage();
+}
+setInterval(nextSlide,2000);
+
+</script>
+
+</body>
+</html>

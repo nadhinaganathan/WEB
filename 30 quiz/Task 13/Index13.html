@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Responsive Webpage</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+        }
+
+        
+        .navbar {
+            background: #222;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 25px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #00bcd4;
+        }
+
+        .menu-icon {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                        url("https://via.placeholder.com/1200x500") no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .hero button {
+            padding: 12px 20px;
+            border: none;
+            background: #00bcd4;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .hero button:hover {
+            background: #0097a7;
+        }
+
+        section {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .about p,
+        .contact p {
+            max-width: 700px;
+            margin: 10px auto;
+            color: #444;
+        }
+
+     
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: #f4f4f4;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        .card p {
+            color: #555;
+        }
+
+  
+        .contact-box {
+            max-width: 500px;
+            margin: 20px auto 0;
+        }
+
+        .contact-box input,
+        .contact-box textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .contact-box button {
+            padding: 12px 20px;
+            border: none;
+            background: #222;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .contact-box button:hover {
+            background: #444;
+        }
+
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+       
+        @media (max-width: 768px) {
+            .menu-icon {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 60px;
+                right: 0;
+                background: #333;
+                width: 220px;
+                flex-direction: column;
+                text-align: center;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.4s ease;
+            }
+
+            .nav-links a {
+                padding: 15px;
+                border-top: 1px solid #444;
+            }
+
+            .nav-links.show {
+                max-height: 300px;
+            }
+
+            .services-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">MyWebsite</div>
+
+        <div class="menu-icon" onclick="toggleMenu()">☰</div>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+
+    <section class="hero" id="home">
+        <h1>Welcome to My Website</h1>
+        <p>A complete responsive webpage using HTML, CSS and JavaScript</p>
+        <button onclick="showMessage()">Get Started</button>
+    </section>
+
+    <section class="about" id="about">
+        <h2>About Us</h2>
+        <p>
+            This is a simple responsive website project. It includes a navigation bar,
+            hero section, service cards, contact form, and footer. The menu works on both desktop and mobile devices.
+        </p>
+    </section>
+
+   
+    <section id="services">
+        <h2>Our Services</h2>
+        <div class="services-container">
+            <div class="card">
+                <h3>Web Design</h3>
+                <p>We create modern and responsive website designs.</p>
+            </div>
+            <div class="card">
+                <h3>Development</h3>
+                <p>We build functional websites using HTML, CSS, and JavaScript.</p>
+            </div>
+            <div class="card">
+                <h3>Support</h3>
+                <p>We provide maintenance and support for your website.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2>Contact Us</h2>
+        <p>Feel free to send us a message.</p>
+
+        <div class="contact-box">
+            <input type="text" placeholder="Enter your name">
+            <input type="email" placeholder="Enter your email">
+            <textarea rows="5" placeholder="Enter your message"></textarea>
+            <button onclick="sendMessage()">Send Message</button>
+        </div>
+    </section>
+
+
+    <footer>
+        <p>&copy; 2026 MyWebsite. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("navLinks").classList.toggle("show");
+        }
+
+        function showMessage() {
+            alert("Welcome to the website!");
+        }
+
+        function sendMessage() {
+            alert("Your message has been sent successfully!");
+        }
+    </script>
+
+</body>
+</html>

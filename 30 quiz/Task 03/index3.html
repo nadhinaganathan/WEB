@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task 3 - Button Alert</title>
+
+    <style>
+        body {
+            text-align: center;
+            margin-top: 100px;
+            font-family: Arial;
+        }
+
+        button {
+            padding: 15px 25px;
+            font-size: 16px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .clicked {
+            background-color: rgb(47, 17, 239);
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Click the Button</h2>
+
+    <button id="btn" onclick="showAlert()">Click Me</button>
+
+    <script>
+        function showAlert() {
+            
+            alert("Button Clicked Successfully!");
+            let button = document.getElementById("btn");
+            button.classList.add("clicked");
+
+            button.innerText = "Clicked!";
+        }
+    </script>
+
+</body>
+</html>

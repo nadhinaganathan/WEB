@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task 2 - Text Styling</title>
+
+   
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            text-align: center;
+            margin-top: 50px;
+            font-family: Arial;
+        }
+
+      
+        .styledText {
+            font-size: 40px;
+            color: blue;
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            text-shadow: 2px 2px 5px gray;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 15px;
+            border: none;
+            background: #333;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="text">Hello, Style Me!</h1>
+
+    <button onclick="applyStyle()">Apply Style</button>
+    <button onclick="removeStyle()">Reset</button>
+
+    <script>
+        function applyStyle() {
+            document.getElementById("text").classList.add("styledText");
+        }
+
+        function removeStyle() {
+            document.getElementById("text").classList.remove("styledText");
+        }
+    </script>
+
+</body>
+</html>

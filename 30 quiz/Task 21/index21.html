@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalStorage To-Do</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            padding-top: 40px;
+        }
+
+        .container {
+            background: white;
+            width: 450px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .top {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input {
+            flex: 1;
+            padding: 10px;
+        }
+
+        button {
+            padding: 10px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .add-btn {
+            background: #007BFF;
+            color: white;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: #f9f9f9;
+            margin-bottom: 10px;
+            padding: 12px;
+            border-radius: 5px;
+        }
+
+        .task-text {
+            font-weight: bold;
+        }
+
+        .task-date {
+            font-size: 13px;
+            color: gray;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .actions {
+            margin-top: 10px;
+        }
+
+        .edit-btn {
+            background: orange;
+            color: white;
+            margin-right: 8px;
+        }
+
+        .delete-btn {
+            background: red;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>LocalStorage To-Do List</h2>
+
+        <div class="top">
+            <input type="text" id="taskInput" placeholder="Enter a task">
+            <button class="add-btn" onclick="addTask()">Add</button>
+        </div>
+
+        <ul id="taskList"></ul>
+    </div>
+
+    <script>
+        let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+        function saveTasks() {
+            localStorage.setItem("tasks", JSON.stringify(tasks));
+        }
+
+        function renderTasks() {
+            let taskList = document.getElementById("taskList");
+            taskList.innerHTML = "";
+
+            tasks.forEach((task, index) => {
+                let li = document.createElement("li");
+
+                li.innerHTML = `
+                    <span class="task-text">${task.text}</span>
+                    <span class="task-date">Added on: ${task.date}</span>
+                    <div class="actions">
+                        <button class="edit-btn" onclick="editTask(${index})">Edit</button>
+                        <button class="delete-btn" onclick="deleteTask(${index})">Delete</button>
+                    </div>
+                `;
+
+                taskList.appendChild(li);
+            });
+        }
+
+        function addTask() {
+            let input = document.getElementById("taskInput");
+            let text = input.value.trim();
+
+            if (text === "") {
+                alert("Please enter a task");
+                return;
+            }
+
+            let today = new Date().toLocaleDateString();
+
+            tasks.push({
+                text: text,
+                date: today
+            });
+
+            saveTasks();
+            renderTasks();
+            input.value = "";
+        }
+
+        function editTask(index) {
+            let newText = prompt("Edit your task:", tasks[index].text);
+
+            if (newText !== null && newText.trim() !== "") {
+                tasks[index].text = newText.trim();
+                saveTasks();
+                renderTasks();
+            }
+        }
+
+        function deleteTask(index) {
+            tasks.splice(index, 1);
+            saveTasks();
+            renderTasks();
+        }
+
+        renderTasks();
+    </script>
+
+</body>
+</html>

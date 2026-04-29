@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz App</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            padding-top: 40px;
+        }
+
+        .container {
+            background: white;
+            width: 500px;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        #timer {
+            text-align: right;
+            font-weight: bold;
+            color: red;
+        }
+
+        .option {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+            padding: 10px;
+            text-align: left;
+            border: 1px solid #ccc;
+            background: #f9f9f9;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .option:hover {
+            background: #e6f0ff;
+        }
+
+        .option.selected {
+            background: #007BFF;
+            color: white;
+            border-color: #007BFF;
+        }
+
+        #nextBtn, #restartBtn {
+            margin-top: 15px;
+            padding: 10px 15px;
+            border: none;
+            background: #007BFF;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #resultBox {
+            text-align: center;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="quizBox">
+            <h2>Quiz App</h2>
+            <div id="timer">Time: 10</div>
+            <h3 id="question"></h3>
+            <div id="options"></div>
+            <button id="nextBtn" onclick="nextQuestion()">Next</button>
+        </div>
+
+        <div id="resultBox">
+            <h2>Quiz Result</h2>
+            <p id="scoreText"></p>
+            <button id="restartBtn" onclick="restartQuiz()">Restart</button>
+        </div>
+    </div>
+
+    <script>
+        let quizData = [
+            {
+                question: "What does HTML stand for?",
+                options: [
+                    "Hyper Text Markup Language",
+                    "High Text Machine Language",
+                    "Hyper Tool Multi Language",
+                    "Home Text Markup Language"
+                ],
+                answer: "Hyper Text Markup Language"
+            },
+            {
+                question: "Which language is used for styling web pages?",
+                options: ["HTML", "CSS", "JavaScript", "Python"],
+                answer: "CSS"
+            },
+            {
+                question: "Which is used to add interactivity to a webpage?",
+                options: ["CSS", "Java", "JavaScript", "SQL"],
+                answer: "JavaScript"
+            },
+            {
+                question: "Which tag is used for the largest heading?",
+                options: ["h6", "heading", "h1", "head"],
+                answer: "h1"
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let selectedAnswer = "";
+        let timeLeft = 10;
+        let timer;
+
+        function loadQuestion() {
+            clearInterval(timer);
+            timeLeft = 10;
+            document.getElementById("timer").innerText = "Time: " + timeLeft;
+
+            timer = setInterval(function () {
+                timeLeft--;
+                document.getElementById("timer").innerText = "Time: " + timeLeft;
+
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    nextQuestion();
+                }
+            }, 1000);
+
+            let q = quizData[currentQuestion];
+            document.getElementById("question").innerText = q.question;
+
+            let optionsDiv = document.getElementById("options");
+            optionsDiv.innerHTML = "";
+            selectedAnswer = "";
+
+            q.options.forEach(function(option) {
+                let btn = document.createElement("button");
+                btn.className = "option";
+                btn.innerText = option;
+
+                btn.onclick = function() {
+                    selectAnswer(option, btn);
+                };
+
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(answer, clickedButton) {
+            selectedAnswer = answer;
+
+            let allOptions = document.querySelectorAll(".option");
+            allOptions.forEach(function(btn) {
+                btn.classList.remove("selected");
+            });
+
+            clickedButton.classList.add("selected");
+        }
+
+        function nextQuestion() {
+            if (selectedAnswer === quizData[currentQuestion].answer) {
+                score++;
+            }
+
+            currentQuestion++;
+
+            if (currentQuestion < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            clearInterval(timer);
+            document.getElementById("quizBox").style.display = "none";
+            document.getElementById("resultBox").style.display = "block";
+            document.getElementById("scoreText").innerText =
+                "You scored " + score + " out of " + quizData.length;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            selectedAnswer = "";
+            document.getElementById("quizBox").style.display = "block";
+            document.getElementById("resultBox").style.display = "none";
+            loadQuestion();
+        }
+
+        loadQuestion();
+    </script>
+
+</body>
+</html>

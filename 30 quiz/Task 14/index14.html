@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card Design</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .card-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            width: 250px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .card-content h3 {
+            margin: 10px 0;
+            font-size: 20px;
+        }
+
+        .price {
+            color: green;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .card-content button {
+            padding: 10px 15px;
+            border: none;
+            background: #007BFF;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .card-content button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Product Cards</h1>
+
+    <div class="card-container">
+        <div class="card">
+            <img src="New folder/image 3.jpg" alt="Harley">
+            <div class="card-content">
+                <h3>Street Fighter</h3>
+                <p class="price">$25000</p>
+                <button onclick="buyNow('Harley')">Buy Now</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="New folder/images 2.jpg" alt="Honda">
+            <div class="card-content">
+                <h3>Cafer Rider</h3>
+                <p class="price">$40000</p>
+                <button onclick="buyNow('Honda')">Buy Now</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="New folder/images.jpg" alt="Triumph">
+            <div class="card-content">
+                <h3>Evolve</h3>
+                <p class="price">$600000</p>
+                <button onclick="buyNow('Triumph')">Buy Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function buyNow(productName) {
+            alert(productName + " selected!");
+        }
+    </script>
+
+</body>
+</html>
